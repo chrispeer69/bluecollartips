@@ -14,7 +14,7 @@ async function getUserRoles(userId: string) {
   return data ?? [];
 }
 
-async function resolveAccessibleDriver(userId: string, requestedDriverId?: string) {
+export async function resolveAccessibleDriver(userId: string, requestedDriverId?: string) {
   const { db } = await import("@/db/client.server");
   const roles = await getUserRoles(userId);
   const isSuper = roles.some((r) => r.role === "super_admin");

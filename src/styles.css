@@ -257,3 +257,17 @@
 @media (prefers-reduced-motion: reduce) {
   .lp-marquee, .lp-rise, .lp-float, .lp-star, .lp-bar, .lp-pulse { animation: none; }
 }
+
+/* Phone app (/app) form input */
+.app-input {
+  display: block;
+  width: 100%;
+  border-radius: 0.875rem;
+  border: 1px solid rgb(226 232 240);
+  background: #fff;
+  padding: 0.875rem 1rem;
+  font-size: 16px; /* 16px stops iOS from zooming on focus */
+  color: rgb(15 23 42);
+  outline: none;
+}
+.app-input:focus { border-color: #13315c; box-shadow: 0 0 0 3px rgb(19 49 92 / 0.15); }

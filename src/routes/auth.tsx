@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { auth } from "@/auth/client";
 import { claimRole, getMyRoleContext, registerCompany } from "@/lib/auth.functions";
+import { isNativeApp } from "@/lib/native";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -33,6 +34,9 @@ function AuthPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
+  // Google refuses sign-in inside embedded app web views, so the store app hides it.
+  const [native, setNative] = useState(false);
+  useEffect(() => setNative(isNativeApp()), []);
 
   async function onForgotPassword() {
     setError(null);
@@ -223,6 +227,7 @@ function AuthPage() {
           </div>
         )}
 
+        {!native && <>
         <button
           type="button"
           onClick={continueWithGoogle}
@@ -240,6 +245,7 @@ function AuthPage() {
         <div className="my-5 flex items-center gap-3 text-xs text-muted-foreground">
           <div className="h-px flex-1 bg-border" />or continue with email<div className="h-px flex-1 bg-border" />
         </div>
+        </>}
 
         <form className="space-y-4" onSubmit={onSubmit}>
           {mode === "signup" && (

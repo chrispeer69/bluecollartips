@@ -1,8 +1,20 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { LogOut, Menu, X, type LucideIcon } from "lucide-react";
 import * as Select from "@radix-ui/react-select";
 import { Check, ChevronsUpDown } from "lucide-react";
 import { QRCodeCanvas } from "qrcode.react";
+import { ChevronLeft } from "lucide-react";
+import { isNativeApp } from "@/lib/native";
+
+/** Inside the Blue Tips store app, website pages get a way back to the phone screens. */
+function BackToApp() {
+  const [native, setNative] = useState(false);
+  useEffect(() => setNative(isNativeApp()), []);
+  if (!native) return null;
+  return (
+    <a href="/app" className="flex items-center gap-1 rounded-full bg-primary py-1.5 pl-2 pr-3 text-sm font-semibold text-primary-foreground"><ChevronLeft size={16} /> App</a>
+  );
+}
 
 export type DashboardNavItem<T extends string> = {
   id: T;
@@ -170,6 +182,7 @@ export function DashboardShell<T extends string>({
       {open && <div className="fixed inset-0 z-40 bg-black/35 lg:hidden" onClick={() => setOpen(false)}><aside className="h-full w-[min(19rem,88vw)]" onClick={(e) => e.stopPropagation()}>{sidebar}</aside></div>}
       <div className="lg:ml-72">
         <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-border bg-card px-4 sm:px-6">
+          <BackToApp />
           <button className="rounded-md border border-border p-2 lg:hidden" onClick={() => setOpen(true)} aria-label="Open navigation"><Menu size={18} /></button>
           <div className="min-w-0">
             <div className="truncate text-xs text-muted-foreground">{subtitle} · {title}</div>

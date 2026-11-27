@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppRouteImport } from './routes/app'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
@@ -17,6 +18,13 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
 import { Route as CompanySlugIndexRouteImport } from './routes/$companySlug/index'
+import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppMeRouteImport } from './routes/app.me'
+import { Route as AppQrRouteImport } from './routes/app.qr'
+import { Route as AppReviewsRouteImport } from './routes/app.reviews'
+import { Route as AppTeamRouteImport } from './routes/app.team'
+import { Route as AppTipsRouteImport } from './routes/app.tips'
+import { Route as AppLoginRouteImport } from './routes/app_.login'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as DashboardAdminRouteImport } from './routes/dashboard/admin'
 import { Route as DashboardDriverRouteImport } from './routes/dashboard/driver'
@@ -43,6 +51,11 @@ import { Route as ApiPublicWebhooksStripeRouteImport } from './routes/api/public
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -78,6 +91,41 @@ const UnsubscribeRoute = UnsubscribeRouteImport.update({
 const CompanySlugIndexRoute = CompanySlugIndexRouteImport.update({
   id: '/$companySlug/',
   path: '/$companySlug/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppIndexRoute = AppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppMeRoute = AppMeRouteImport.update({
+  id: '/me',
+  path: '/me',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppQrRoute = AppQrRouteImport.update({
+  id: '/qr',
+  path: '/qr',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppReviewsRoute = AppReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTeamRoute = AppTeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTipsRoute = AppTipsRouteImport.update({
+  id: '/tips',
+  path: '/tips',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppLoginRoute = AppLoginRouteImport.update({
+  id: '/app_/login',
+  path: '/app/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
@@ -196,12 +244,19 @@ const ApiPublicWebhooksStripeRoute = ApiPublicWebhooksStripeRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
   '/auth': typeof AuthRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/unsubscribe': typeof UnsubscribeRoute
+  '/app/me': typeof AppMeRoute
+  '/app/qr': typeof AppQrRoute
+  '/app/reviews': typeof AppReviewsRoute
+  '/app/team': typeof AppTeamRoute
+  '/app/tips': typeof AppTipsRoute
+  '/app/login': typeof AppLoginRoute
   '/dashboard/admin': typeof DashboardAdminRoute
   '/dashboard/driver': typeof DashboardDriverRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
@@ -214,6 +269,7 @@ export interface FileRoutesByFullPath {
   '/print/tip-payroll': typeof PrintTipPayrollRoute
   '/print/vip': typeof PrintVipRoute
   '/$companySlug/': typeof CompanySlugIndexRoute
+  '/app/': typeof AppIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/$companySlug/d/$driverSlug': typeof CompanySlugDDriverSlugRoute
   '/api/auth/google': typeof ApiAuthGoogleRouteWithChildren
@@ -234,6 +290,12 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/unsubscribe': typeof UnsubscribeRoute
+  '/app/me': typeof AppMeRoute
+  '/app/qr': typeof AppQrRoute
+  '/app/reviews': typeof AppReviewsRoute
+  '/app/team': typeof AppTeamRoute
+  '/app/tips': typeof AppTipsRoute
+  '/app/login': typeof AppLoginRoute
   '/dashboard/admin': typeof DashboardAdminRoute
   '/dashboard/driver': typeof DashboardDriverRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
@@ -246,6 +308,7 @@ export interface FileRoutesByTo {
   '/print/tip-payroll': typeof PrintTipPayrollRoute
   '/print/vip': typeof PrintVipRoute
   '/$companySlug': typeof CompanySlugIndexRoute
+  '/app': typeof AppIndexRoute
   '/dashboard': typeof DashboardIndexRoute
   '/$companySlug/d/$driverSlug': typeof CompanySlugDDriverSlugRoute
   '/api/auth/google': typeof ApiAuthGoogleRouteWithChildren
@@ -261,12 +324,19 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
   '/auth': typeof AuthRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/unsubscribe': typeof UnsubscribeRoute
+  '/app/me': typeof AppMeRoute
+  '/app/qr': typeof AppQrRoute
+  '/app/reviews': typeof AppReviewsRoute
+  '/app/team': typeof AppTeamRoute
+  '/app/tips': typeof AppTipsRoute
+  '/app_/login': typeof AppLoginRoute
   '/dashboard/admin': typeof DashboardAdminRoute
   '/dashboard/driver': typeof DashboardDriverRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
@@ -279,6 +349,7 @@ export interface FileRoutesById {
   '/print/tip-payroll': typeof PrintTipPayrollRoute
   '/print/vip': typeof PrintVipRoute
   '/$companySlug/': typeof CompanySlugIndexRoute
+  '/app/': typeof AppIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/$companySlug/d/$driverSlug': typeof CompanySlugDDriverSlugRoute
   '/api/auth/google': typeof ApiAuthGoogleRouteWithChildren
@@ -295,12 +366,19 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/app'
     | '/auth'
     | '/privacy'
     | '/reset-password'
     | '/sitemap.xml'
     | '/terms'
     | '/unsubscribe'
+    | '/app/me'
+    | '/app/qr'
+    | '/app/reviews'
+    | '/app/team'
+    | '/app/tips'
+    | '/app/login'
     | '/dashboard/admin'
     | '/dashboard/driver'
     | '/email/unsubscribe'
@@ -313,6 +391,7 @@ export interface FileRouteTypes {
     | '/print/tip-payroll'
     | '/print/vip'
     | '/$companySlug/'
+    | '/app/'
     | '/dashboard/'
     | '/$companySlug/d/$driverSlug'
     | '/api/auth/google'
@@ -333,6 +412,12 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/unsubscribe'
+    | '/app/me'
+    | '/app/qr'
+    | '/app/reviews'
+    | '/app/team'
+    | '/app/tips'
+    | '/app/login'
     | '/dashboard/admin'
     | '/dashboard/driver'
     | '/email/unsubscribe'
@@ -345,6 +430,7 @@ export interface FileRouteTypes {
     | '/print/tip-payroll'
     | '/print/vip'
     | '/$companySlug'
+    | '/app'
     | '/dashboard'
     | '/$companySlug/d/$driverSlug'
     | '/api/auth/google'
@@ -359,12 +445,19 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/app'
     | '/auth'
     | '/privacy'
     | '/reset-password'
     | '/sitemap.xml'
     | '/terms'
     | '/unsubscribe'
+    | '/app/me'
+    | '/app/qr'
+    | '/app/reviews'
+    | '/app/team'
+    | '/app/tips'
+    | '/app_/login'
     | '/dashboard/admin'
     | '/dashboard/driver'
     | '/email/unsubscribe'
@@ -377,6 +470,7 @@ export interface FileRouteTypes {
     | '/print/tip-payroll'
     | '/print/vip'
     | '/$companySlug/'
+    | '/app/'
     | '/dashboard/'
     | '/$companySlug/d/$driverSlug'
     | '/api/auth/google'
@@ -392,12 +486,14 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
   AuthRoute: typeof AuthRoute
   PrivacyRoute: typeof PrivacyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   UnsubscribeRoute: typeof UnsubscribeRoute
+  AppLoginRoute: typeof AppLoginRoute
   DashboardAdminRoute: typeof DashboardAdminRoute
   DashboardDriverRoute: typeof DashboardDriverRoute
   EmailUnsubscribeRoute: typeof EmailUnsubscribeRoute
@@ -429,6 +525,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -478,6 +581,55 @@ declare module '@tanstack/react-router' {
       path: '/$companySlug'
       fullPath: '/$companySlug/'
       preLoaderRoute: typeof CompanySlugIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/': {
+      id: '/app/'
+      path: '/'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/me': {
+      id: '/app/me'
+      path: '/me'
+      fullPath: '/app/me'
+      preLoaderRoute: typeof AppMeRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/qr': {
+      id: '/app/qr'
+      path: '/qr'
+      fullPath: '/app/qr'
+      preLoaderRoute: typeof AppQrRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/reviews': {
+      id: '/app/reviews'
+      path: '/reviews'
+      fullPath: '/app/reviews'
+      preLoaderRoute: typeof AppReviewsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/team': {
+      id: '/app/team'
+      path: '/team'
+      fullPath: '/app/team'
+      preLoaderRoute: typeof AppTeamRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/tips': {
+      id: '/app/tips'
+      path: '/tips'
+      fullPath: '/app/tips'
+      preLoaderRoute: typeof AppTipsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app_/login': {
+      id: '/app_/login'
+      path: '/app/login'
+      fullPath: '/app/login'
+      preLoaderRoute: typeof AppLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard/': {
@@ -637,6 +789,26 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AppRouteChildren {
+  AppMeRoute: typeof AppMeRoute
+  AppQrRoute: typeof AppQrRoute
+  AppReviewsRoute: typeof AppReviewsRoute
+  AppTeamRoute: typeof AppTeamRoute
+  AppTipsRoute: typeof AppTipsRoute
+  AppIndexRoute: typeof AppIndexRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppMeRoute: AppMeRoute,
+  AppQrRoute: AppQrRoute,
+  AppReviewsRoute: AppReviewsRoute,
+  AppTeamRoute: AppTeamRoute,
+  AppTipsRoute: AppTipsRoute,
+  AppIndexRoute: AppIndexRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 interface ApiAuthGoogleRouteChildren {
   ApiAuthGoogleCallbackRoute: typeof ApiAuthGoogleCallbackRoute
 }
@@ -651,12 +823,14 @@ const ApiAuthGoogleRouteWithChildren = ApiAuthGoogleRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
   AuthRoute: AuthRoute,
   PrivacyRoute: PrivacyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   UnsubscribeRoute: UnsubscribeRoute,
+  AppLoginRoute: AppLoginRoute,
   DashboardAdminRoute: DashboardAdminRoute,
   DashboardDriverRoute: DashboardDriverRoute,
   EmailUnsubscribeRoute: EmailUnsubscribeRoute,

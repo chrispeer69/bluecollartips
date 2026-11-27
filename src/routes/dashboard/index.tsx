@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { auth } from "@/auth/client";
 import { getMyRoleContext } from "@/lib/auth.functions";
 import { JoinWorkspacePanel } from "@/components/JoinWorkspacePanel";
+import { isNativeApp } from "@/lib/native";
 
 export const Route = createFileRoute("/dashboard/")({
   head: () => ({
@@ -35,7 +36,10 @@ function DashboardRouter() {
         const ctx = await getRole();
         const isSuper = ctx.roles.some((r) => r.role === "super_admin");
         const isAdmin = ctx.roles.some((r) => r.role === "company_admin");
-        if (isSuper || isAdmin) {
+        // Inside the Blue Tips store app, linked accounts go to the phone screens.
+        if (isNativeApp() && (isSuper || isAdmin || ctx.driver)) {
+          navigate({ to: "/app", replace: true });
+        } else if (isSuper || isAdmin) {
           navigate({ to: "/dashboard/admin" });
         } else if (ctx.driver) {
           navigate({ to: "/dashboard/driver" });
